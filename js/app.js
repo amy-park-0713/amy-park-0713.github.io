@@ -1,4 +1,4 @@
-import { db, MODE } from './db.js?v=20261210030002';
+import { db, MODE } from './db.js?v=20261210033608';
 
 const CFG = window.APP_CONFIG || {};
 const $ = (s, el = document) => el.querySelector(s);
@@ -199,7 +199,7 @@ function landingHero() {
     <p class="l-slogan"><b>A</b>my <b>M</b>aximizes <b>Y</b>our potential</p>
     <h1 class="l-title">어른이의 영어회화,<br><em>매일매일 맞춤관리</em></h1>
     <p class="l-desc">당신의 마지막 영어 선생님,<br>Amy의 Learning Studio입니다.<br>수강과 관련된 모든 내용을 확인하세요.</p>
-    <div class="l-cta"><button class="btn btn-accent" data-act="apply">✍️ 수강 신청하기</button><span class="muted small">로그인 없이 1분이면 신청돼요</span></div>
+    <div class="l-cta"><div class="l-cta-btns"><button class="btn btn-accent" data-act="apply">📞 상담 신청</button><button class="btn btn-accent l-login" data-act="goLogin">🔤 수업 시작</button></div><span class="muted small l-cta-note">NO 로그인! 1분 OK!</span></div>
     <div class="l-feats">
       <div class="l-feat">📅 내 수업 시간표<span>다음 수업이 언제인지 한눈에</span></div>
       <div class="l-feat">📝 수업일지 · 숙제<span>매 수업 내용과 숙제 확인</span></div>
@@ -258,7 +258,7 @@ function renderLanding() {
         : '<button class="link" data-act="forgot">비밀번호를 잊으셨나요?</button>'}</p>
       ${contactRow()}`;
   }
-  app.innerHTML = `<div class="landing">${landingHero()}<section class="login-card"><div class="lc-body">${body}</div></section>
+  app.innerHTML = `<div class="landing${VS.showLogin ? ' show-login' : ''}">${landingHero()}<div class="login-dim" data-act="closeLogin"></div><section class="login-card"><button class="lc-close" data-act="closeLogin" aria-label="닫기">✕</button><div class="lc-body">${body}</div></section>
     <button class="link back-splash" data-act="toSplash">← 처음 화면으로</button></div>`;
   openApplyFromLink();
 
@@ -1121,7 +1121,7 @@ function vApplications() {
   D.students.forEach(s => { counts[s.status] = (counts[s.status] || 0) + 1; });
   return `
   <div class="page-head">
-    <div><h1>수강 신청</h1><p>홈페이지 첫 화면의 '수강 신청하기'로 들어온 신청서예요 · 새 신청 ${D.applications.filter(a => a.status === 'new').length}건</p></div>
+    <div><h1>수강 신청</h1><p>홈페이지 첫 화면의 '상담 신청'으로 들어온 신청서예요 · 새 신청 ${D.applications.filter(a => a.status === 'new').length}건</p></div>
     <div class="toolbar"><button class="btn btn-ghost" data-act="copyApplyLink">신청서 링크 복사</button></div>
   </div>
   <div class="chips" style="margin-bottom:14px">
@@ -1464,7 +1464,9 @@ const ACTIONS = {
   logout: () => { location.hash = ''; VS.entered = false; db.signOut(); },
   authTab: el => { VS.authTab = el.dataset.tab; renderLanding(); },
   enter: () => { VS.entered = true; renderLanding(); window.scrollTo(0, 0); },
-  toSplash: () => { VS.entered = false; renderSplash(); window.scrollTo(0, 0); },
+  goLogin: () => { VS.showLogin = true; renderLanding(); setTimeout(() => $('.login-card input')?.focus(), 50); },
+  closeLogin: () => { VS.showLogin = false; renderLanding(); },
+  toSplash: () => { VS.entered = false; VS.showLogin = false; renderSplash(); window.scrollTo(0, 0); },
   forgot: async () => {
     const email = $('#authForm [name=email]').value.trim();
     if (!email) { toast('이메일을 먼저 입력하세요.'); return; }

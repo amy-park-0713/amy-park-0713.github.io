@@ -208,7 +208,8 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px}
 .slot .mm .badge{padding:1px 7px;font-size:11px;margin-right:2px}
 
 /* 수강 신청 */
-.l-cta{display:flex;align-items:center;gap:12px;margin-top:22px;flex-wrap:wrap}
+.l-cta{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:22px}
+.l-cta-note{padding-left:4px}
 .l-cta .btn{padding:13px 22px;font-size:16px;border-radius:14px;box-shadow:0 10px 24px -10px rgba(214,178,58,.8)}
 .type-pick.three{grid-template-columns:repeat(3,1fr);margin-bottom:0}
 .type-pick label{position:relative}
@@ -449,7 +450,7 @@ dialog#modal::backdrop{background:rgba(30,38,46,.45);backdrop-filter:blur(2px)}
 .sp-slogan-sm b{font-weight:inherit;font-size:1.12em;color:#f2cf55}
 .back-splash{grid-column:1/-1;justify-self:center;font-size:13px;color:var(--muted)}
 @media (max-width:860px){
-  .landing .login-card{order:-1}          /* 들어가기를 누른 뒤엔 로그인 칸부터 */
+  .landing .l-hero{order:-1}              /* 들어가기를 누른 뒤엔 소개·수강신청부터 */
   .landing .back-splash{order:-2;justify-self:start}
 }
 @media (max-width:420px){
@@ -472,3 +473,14 @@ body:has(.landing){background:linear-gradient(160deg,var(--ink) 0%,var(--ink-2) 
 .landing .l-cta .muted{color:rgba(255,255,255,.7)}
 .landing .back-splash{color:rgba(255,255,255,.75)}
 .landing .l-feat{background:rgba(255,255,255,.94);border-color:transparent}
+.l-cta-btns{display:flex;gap:10px;flex-wrap:wrap}
+.l-cta .l-login{padding:13px 22px;font-size:16px;border-radius:14px}
+.landing .login-card{scroll-margin-top:16px}
+/* 두 번째 화면: 로그인 칸은 '🔑 로그인'을 누르면 팝업으로 */
+.landing{grid-template-columns:minmax(0,640px);justify-content:center}
+.landing .login-card,.landing .login-dim{display:none}
+.landing.show-login .login-dim{display:block;position:fixed;inset:0;background:rgba(10,18,28,.55);z-index:50}
+.landing.show-login .login-card{display:block;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(420px,calc(100vw - 28px));max-height:calc(100dvh - 28px);overflow-y:auto;z-index:51}
+.lc-close{position:absolute;top:8px;right:10px;background:none;border:0;font-size:18px;color:var(--muted);padding:6px;cursor:pointer;z-index:1}
+.landing.show-login .lc-body{padding-top:34px}
+@media (max-width:860px){.landing{align-content:start;gap:18px}}
