@@ -1,4 +1,4 @@
-import { db, MODE } from './db.js?v=20261210034735';
+import { db, MODE } from './db.js?v=20261210034827';
 
 const CFG = window.APP_CONFIG || {};
 
@@ -1055,10 +1055,10 @@ function applyForm() {
         <div class="pills consult3">${APPLY_CONSULT.map(([v, l], i) => `<label><input type="radio" name="consult" value="${v}" ${i === 0 ? 'required' : ''}><span>${l}</span></label>`).join('')}</div>
       </div>
 
-      <div class="field"><span>가능한 요일</span>
+      <div class="field"><span>수업 가능한 요일</span>
         <div class="pills days7">${WEEK_ORDER.map(d => `<label><input type="checkbox" name="days" value="${DAYS[d]}"><span>${DAYS[d]}</span></label>`).join('')}</div>
       </div>
-      <div class="field"><span>가능한 시간대</span>
+      <div class="field"><span>수업 가능한 시간대</span>
         <div class="pills times4">${APPLY_TIMES.map(t => `<label><input type="checkbox" name="times" value="${t}"><span>${t}</span></label>`).join('')}</div>
         <input name="times_etc" class="times-etc" maxlength="25" placeholder="원하는 시간을 적어주세요 (예: 06~08시)" hidden>
       </div>
@@ -1072,13 +1072,13 @@ function applyForm() {
           <label><input type="radio" name="class_type" value="any"><span><b>🤔 상담 후 결정</b>추천받고 싶어요</span></label>
         </div>
       </div>
-      <label class="field"><span>영어회화를 하고 싶은 이유</span><input name="goal" maxlength="300" placeholder="예: 여행회화, 영어면접, 외국인 친구 사귀기 등"></label>
+      <label class="field"><span>영어 수업이 필요한 이유</span><input name="goal" maxlength="300" placeholder="예: 여행회화, 영어면접, 외국인 친구 사귀기 등"></label>
       <label class="field"><span>하고 싶은 말 (선택)</span><textarea name="message" maxlength="1000" placeholder="궁금한 점과 원하는 수업 내용 등 자유롭게 남겨주세요"></textarea></label>
       <input name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
 
       <details class="privacy"><summary>개인정보 수집·이용 안내</summary>
         <ul>
-          <li><b>수집 항목</b>: 이름, 연락처, 이메일(선택), 희망 수업·시간, 영어 수준, 영어회화를 하고 싶은 이유, 선호 상담 방법, 문의 내용</li>
+          <li><b>수집 항목</b>: 이름, 연락처, 이메일(선택), 희망 수업·시간, 영어 수준, 영어 수업이 필요한 이유, 선호 상담 방법, 문의 내용</li>
           <li><b>이용 목적</b>: 수강 상담, 레벨 테스트 및 수업 등록 안내</li>
           <li><b>보유 기간</b>: 상담 종료 후 1년 (수강 등록 시 수강 종료 후 1년), 이후 지체 없이 파기</li>
           <li>동의를 거부할 수 있으며, 이 경우 온라인 신청은 어렵고 전화·카톡으로 문의하실 수 있어요.</li>
@@ -1174,7 +1174,7 @@ function showApp(id) {
         <dt>가능 요일</dt><dd>${esc(a.days || '-')}</dd>
         <dt>가능 시간</dt><dd>${esc(a.times || '-')}</dd>
         <dt>영어 실력</dt><dd>${lv ? `${lv[1]} <span class="muted small">(${lv[2]})</span>` : esc(a.level || '-')}</dd>
-        <dt>하고 싶은 이유</dt><dd>${esc(a.goal || '-')}</dd>
+        <dt>필요한 이유</dt><dd>${esc(a.goal || '-')}</dd>
         <dt>선호 상담</dt><dd>${esc(consultLabel(a.consult) || '-')}</dd>
       </dl>
       ${a.message ? `<div class="box sub-text"><b>남긴 말</b>${esc(a.message)}</div>` : ''}
