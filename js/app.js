@@ -1,4 +1,4 @@
-import { db, MODE } from './db.js?v=20261210022735';
+import { db, MODE } from './db.js?v=20261210023154';
 
 const CFG = window.APP_CONFIG || {};
 const $ = (s, el = document) => el.querySelector(s);
@@ -1048,6 +1048,7 @@ function applyForm() {
       </div>
       <div class="field"><span>가능한 시간대</span>
         <div class="pills times4">${APPLY_TIMES.map(t => `<label><input type="checkbox" name="times" value="${t}"><span>${t}</span></label>`).join('')}</div>
+        <input name="times_etc" class="times-etc" maxlength="25" placeholder="원하는 시간을 적어주세요 (예: 06~08시)" hidden>
       </div>
       <div class="field"><span>지금 내 영어 실력</span>
         <div class="level-pick">${APPLY_LEVELS.map(([v, l, d], i) => `<label><input type="radio" name="level" value="${v}" ${v === '' ? 'checked' : ''}><span><b>${l}</b>${d}</span></label>`).join('')}</div>
@@ -1073,6 +1074,10 @@ function applyForm() {
       </details>
       <label class="agree"><input type="checkbox" name="agreed" required> 개인정보 수집·이용에 동의합니다 (필수)</label>`,
     foot: `<span class="spacer"></span><button type="button" class="btn btn-ghost" data-close>닫기</button><button class="btn btn-accent">신청서 보내기</button>`,
+    onOpen: body => {   // '기타' 시간대를 고르면 시간 적는 칸 보이기
+      const etc = body.querySelector('[name=times][value="기타"]'), box = body.querySelector('[name=times_etc]');
+      etc.addEventListener('change', () => { box.hidden = !etc.checked; if (etc.checked) box.focus(); else box.value = ''; });
+    },
     onSubmit: async fd => {
       if (fd.get('website')) { applyDone(); return true; }   // 스팸 봇
       const phone = fd.get('phone').trim();
@@ -1081,7 +1086,8 @@ function applyForm() {
         name: fd.get('name').trim().slice(0, 40), phone: phone.slice(0, 20),
         email: fd.get('email').trim().toLowerCase().slice(0, 100) || null,
         class_type: fd.get('class_type') || 'any',
-        days: fd.getAll('days').join(','), times: fd.getAll('times').join(','),
+        days: fd.getAll('days').join(','),
+        times: fd.getAll('times').map(t => t === '기타' && fd.get('times_etc').trim() ? `기타(${fd.get('times_etc').trim().slice(0, 25)})` : t).join(','),
         level: fd.get('level') || '', consult: fd.get('consult') || null, goal: fd.get('goal').trim().slice(0, 300), message: fd.get('message').trim().slice(0, 1000),
         agreed: fd.get('agreed') === 'on',
       };

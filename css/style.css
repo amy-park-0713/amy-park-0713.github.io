@@ -223,6 +223,7 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px}
 .pills.times4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;max-width:420px}
 .pills.times4 span{padding:7px 0;text-align:center;white-space:nowrap}
 @media (min-width:700px){.pills.times4{grid-template-columns:repeat(8,minmax(0,1fr));max-width:none}}
+.times-etc{margin-top:8px;width:100%}
 .pills.consult3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;max-width:420px}
 .pills.consult3 span{padding:7px 2px;text-align:center;white-space:nowrap}
 .level-pick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
