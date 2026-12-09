@@ -1,4 +1,4 @@
-import { db, MODE } from './db.js?v=20261210035114';
+import { db, MODE } from './db.js?v=20261210040141';
 
 const CFG = window.APP_CONFIG || {};
 
@@ -168,11 +168,26 @@ modal.addEventListener('click', e => {
 /* ================================================================== */
 /*  부팅 / 인증                                                        */
 /* ================================================================== */
+// 배경음악: 두 번째 화면에서만 (Enter the Studio를 누르면 시작)
+const BGM = { el: null, missing: false, off: (() => { try { return localStorage.getItem('amy_bgm_off') === '1'; } catch { return false; } })() };
+function bgmPlay() {
+  if (BGM.off || BGM.missing) return;
+  if (!BGM.el) {
+    BGM.el = new Audio('assets/bgm.mp3');
+    BGM.el.loop = true; BGM.el.volume = 0.35;
+    BGM.el.onerror = () => { BGM.missing = true; $('.bgm-btn')?.remove(); };
+  }
+  BGM.el.play().catch(() => {});
+}
+function bgmStop() { BGM.el?.pause(); }
+modal.addEventListener('close', () => { if (VS.entered && $('.landing') && !ME) bgmPlay(); });
+
 async function boot() {
   try { ME = await db.whoami(); }
   catch (e) { console.error(e); ME = null; toast('서버 연결 오류: ' + e.message); }
   if (recovering && MODE === 'supabase') return renderRecovery();
   if (!ME) return renderLanding();
+  bgmStop();
   if (ME.role === 'none') return renderNoRole();
   try { await loadAll(); }
   catch (e) { console.error(e); toast('데이터를 불러오지 못했어요: ' + e.message); }
@@ -219,6 +234,7 @@ function landingHero() {
 
 // 첫 화면(스플래시): 남색 배경 + 가운데 사진·이름·소개 + 금색 '학습실 들어가기'
 function renderSplash() {
+  bgmStop();
   modal.open && modal.close();
   app.innerHTML = `
     <div class="splash">
@@ -271,7 +287,7 @@ function renderLanding() {
       ${contactRow()}`;
   }
   app.innerHTML = `<div class="landing${VS.showLogin ? ' show-login' : ''}">${landingHero()}<div class="login-dim" data-act="closeLogin"></div><section class="login-card"><button class="lc-close" data-act="closeLogin" aria-label="닫기">✕</button><div class="lc-body">${body}</div></section>
-    <button class="link back-splash" data-act="toSplash">← 처음 화면으로</button></div>`;
+    <button class="link back-splash" data-act="toSplash">← 처음 화면으로</button>${BGM.missing ? '' : `<button class="bgm-btn" data-act="bgm" aria-label="배경음악 켜기/끄기">${BGM.off ? '🔇' : '🔈'}</button>`}</div>`;
   openApplyFromLink();
 
   const f = $('#authForm');
@@ -1480,7 +1496,7 @@ const ACTIONS = {
   demoReset: () => { if (confirm('체험용 샘플 데이터로 초기화할까요? 체험 중 입력한 내용은 지워져요.')) { db.resetDemo(); boot(); toast('초기화했어요.'); } },
   logout: () => { location.hash = ''; VS.entered = false; db.signOut(); },
   authTab: el => { VS.authTab = el.dataset.tab; renderLanding(); },
-  enter: () => { VS.entered = true; renderLanding(); window.scrollTo(0, 0); },
+  enter: () => { bgmPlay(); VS.entered = true; renderLanding(); window.scrollTo(0, 0); },
   goLogin: () => { VS.showLogin = true; renderLanding(); setTimeout(() => $('.login-card input')?.focus(), 50); },
   closeLogin: () => { VS.showLogin = false; renderLanding(); },
   toSplash: () => { VS.entered = false; VS.showLogin = false; renderSplash(); window.scrollTo(0, 0); },
@@ -1539,7 +1555,8 @@ const ACTIONS = {
 
   newLesson: () => lessonForm(),
   hwFilter: el => { VS.hwFilter = el.dataset.f; render(); },
-  apply: () => applyForm(),
+  apply: () => { bgmStop(); applyForm(); },
+  bgm: el => { BGM.off = !BGM.off; try { localStorage.setItem('amy_bgm_off', BGM.off ? '1' : '0'); } catch {} BGM.off ? bgmStop() : bgmPlay(); el.textContent = BGM.off ? '🔇' : '🔈'; },
   showApp: el => showApp(Number(el.dataset.id)),
   goApps: () => { VS.stuFilter = 'apps'; if (location.hash === '#students') render(); else location.hash = 'students'; },
   copyApplyLink: () => copy(`[${CFG.ACADEMY}] 성인 영어회화 수강 신청
