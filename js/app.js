@@ -1,4 +1,4 @@
-import { db, MODE } from './db.js?v=20261210034601';
+import { db, MODE } from './db.js?v=20261210034735';
 
 const CFG = window.APP_CONFIG || {};
 
@@ -1042,7 +1042,7 @@ const appsChip = f => `<button class="chip ${f === 'apps' ? 'on' : ''}" data-act
 
 function applyForm() {
   openModal({
-    title: '수강 신청서',
+    title: '상담 신청서',
     wide: true,
     body: `
       <div class="apply-intro"><img src="${STK('love')}" alt=""><p><b>Welcome to my Studio!</b><br>아래 신청서를 꼼꼼히 작성해주시면,<br><b>${esc(CFG.TEACHER_EN)} 선생님</b>이 연락드릴게요^^</p></div>
