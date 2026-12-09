@@ -1,4 +1,4 @@
-import { db, MODE } from './db.js?v=20261210035019';
+import { db, MODE } from './db.js?v=20261210035114';
 
 const CFG = window.APP_CONFIG || {};
 
@@ -212,7 +212,7 @@ function landingHero() {
       <div class="l-feat">📅 내 수업 시간표<span>다음 수업이 언제인지 한눈에</span></div>
       <div class="l-feat">📝 수업일지 · 숙제<span>매 수업 내용과 숙제 확인</span></div>
       <div class="l-feat">💬 오늘의 표현 카드<span>배운 표현을 카드로 복습</span></div>
-      <div class="l-feat">✅ 출석 · 수강료<span>내 기록을 투명하게</span></div>
+      <div class="l-feat">✅ 출석 · 수강료<span>내 기록을 정확하게</span></div>
     </div>
   </section>`;
 }
