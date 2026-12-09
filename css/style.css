@@ -217,6 +217,11 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px}
 .pills input{position:absolute;opacity:0;width:1px;height:1px}
 .pills span{display:block;border:1.5px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600;color:var(--muted);background:#fff;transition:.15s}
 .pills input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
+/* 가능한 요일: 월~일 한 줄 */
+.pills.days7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;max-width:420px}
+.pills.days7 span{padding:7px 0;text-align:center}
+.pills.times4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;max-width:420px}
+.pills.times4 span{padding:7px 0;text-align:center;white-space:nowrap}
 .level-pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .level-pick label{position:relative;cursor:pointer}
 .level-pick input{position:absolute;opacity:0;width:1px;height:1px}

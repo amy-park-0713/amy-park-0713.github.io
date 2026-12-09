@@ -1016,12 +1016,14 @@ const APP_STATUS = { new: ['새 신청', 'bad'], contacted: ['상담 중', 'warn
 const APP_TYPES = { group: '그룹수업', private: '1:1 개별수업', any: '상관없음' };
 const APPLY_LEVELS = [
   ['Beginner', '왕초보', '알파벳·인사말 정도'],
-  ['Elementary', '기초', '쉬운 문장은 말할 수 있어요'],
+  ['Elementary', '기초', '단어 위주로 의사소통해요'],
   ['Intermediate', '중급', '일상 대화는 가능해요'],
-  ['Upper', '중상급', '업무·토론도 어느 정도 돼요'],
+  ['Upper', '상급', '업무·토론도 가능해요'],
   ['', '잘 모르겠어요', '상담 때 레벨 테스트해요'],
 ];
-const APPLY_TIMES = ['아침 (7~9시)', '오전', '점심', '오후', '저녁', '주말'];
+const APPLY_TIMES = ['08~10시', '10~12시', '12~14시', '20~22시'];
+const APPLY_CONSULT = [['phone', '📞 전화 상담'], ['kakao', '💬 카카오톡 상담'], ['visit', '🏫 방문 상담']];
+const consultLabel = v => (APPLY_CONSULT.find(c => c[0] === v) || [, ''])[1].replace(/^\S+\s/, '');
 const appTypeBadge = a => `<span class="badge ${a.class_type === 'private' ? 'r' : a.class_type === 'group' ? '' : 'gray'}">${APP_TYPES[a.class_type] || ''}</span>`;
 const appStatusBadge = a => { const [l, b] = APP_STATUS[a.status] || APP_STATUS.new; return `<span class="badge ${b}">${l}</span>`; };
 const openApps = () => D.applications.filter(a => a.status === 'new' || a.status === 'contacted');
@@ -1047,21 +1049,24 @@ function applyForm() {
         </div>
       </div>
       <div class="field"><span>가능한 요일</span>
-        <div class="pills">${WEEK_ORDER.map(d => `<label><input type="checkbox" name="days" value="${DAYS[d]}"><span>${DAYS[d]}</span></label>`).join('')}</div>
+        <div class="pills days7">${WEEK_ORDER.map(d => `<label><input type="checkbox" name="days" value="${DAYS[d]}"><span>${DAYS[d]}</span></label>`).join('')}</div>
       </div>
       <div class="field"><span>가능한 시간대</span>
-        <div class="pills">${APPLY_TIMES.map(t => `<label><input type="checkbox" name="times" value="${t}"><span>${t}</span></label>`).join('')}</div>
+        <div class="pills times4">${APPLY_TIMES.map(t => `<label><input type="checkbox" name="times" value="${t}"><span>${t}</span></label>`).join('')}</div>
       </div>
       <div class="field"><span>지금 내 영어 실력</span>
         <div class="level-pick">${APPLY_LEVELS.map(([v, l, d], i) => `<label><input type="radio" name="level" value="${v}" ${i === 4 ? 'checked' : ''}><span><b>${l}</b>${d}</span></label>`).join('')}</div>
       </div>
-      <label class="field"><span>영어로 이루고 싶은 목표</span><input name="goal" maxlength="300" placeholder="예: 해외 출장 미팅, 여행 회화, 영어 면접"></label>
+      <label class="field"><span>영어회화를 하고 싶은 이유</span><input name="goal" maxlength="300" placeholder="예: 여행회화, 영어면접, 외국인 친구 사귀기 등"></label>
+      <div class="field"><span>선호하는 상담 방법</span>
+        <div class="pills">${APPLY_CONSULT.map(([v, l]) => `<label><input type="radio" name="consult" value="${v}"><span>${l}</span></label>`).join('')}</div>
+      </div>
       <label class="field"><span>하고 싶은 말 (선택)</span><textarea name="message" maxlength="1000" placeholder="궁금한 점이나 상담 가능한 시간을 남겨주세요"></textarea></label>
       <input name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
 
       <details class="privacy"><summary>개인정보 수집·이용 안내</summary>
         <ul>
-          <li><b>수집 항목</b>: 이름, 연락처, 이메일(선택), 희망 수업·시간, 영어 수준, 목표, 문의 내용</li>
+          <li><b>수집 항목</b>: 이름, 연락처, 이메일(선택), 희망 수업·시간, 영어 수준, 영어회화를 하고 싶은 이유, 선호 상담 방법, 문의 내용</li>
           <li><b>이용 목적</b>: 수강 상담, 레벨 테스트 및 수업 등록 안내</li>
           <li><b>보유 기간</b>: 상담 종료 후 1년 (수강 등록 시 수강 종료 후 1년), 이후 지체 없이 파기</li>
           <li>동의를 거부할 수 있으며, 이 경우 온라인 신청은 어렵고 전화·카톡으로 문의하실 수 있어요.</li>
@@ -1078,7 +1083,7 @@ function applyForm() {
         email: fd.get('email').trim().toLowerCase().slice(0, 100) || null,
         class_type: fd.get('class_type') || 'any',
         days: fd.getAll('days').join(','), times: fd.getAll('times').join(','),
-        level: fd.get('level') || '', goal: fd.get('goal').trim().slice(0, 300), message: fd.get('message').trim().slice(0, 1000),
+        level: fd.get('level') || '', consult: fd.get('consult') || null, goal: fd.get('goal').trim().slice(0, 300), message: fd.get('message').trim().slice(0, 1000),
         agreed: fd.get('agreed') === 'on',
       };
       try {
@@ -1152,7 +1157,8 @@ function showApp(id) {
         <dt>가능 요일</dt><dd>${esc(a.days || '-')}</dd>
         <dt>가능 시간</dt><dd>${esc(a.times || '-')}</dd>
         <dt>영어 실력</dt><dd>${lv ? `${lv[1]} <span class="muted small">(${lv[2]})</span>` : esc(a.level || '-')}</dd>
-        <dt>목표</dt><dd>${esc(a.goal || '-')}</dd>
+        <dt>하고 싶은 이유</dt><dd>${esc(a.goal || '-')}</dd>
+        <dt>선호 상담</dt><dd>${esc(consultLabel(a.consult) || '-')}</dd>
       </dl>
       ${a.message ? `<div class="box sub-text"><b>남긴 말</b>${esc(a.message)}</div>` : ''}
       ${linked ? `<div class="box hw"><b>등록 완료</b>${esc(linked.name)} 님으로 수강생 명단에 등록됐어요.</div>` : ''}
