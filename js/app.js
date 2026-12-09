@@ -1040,6 +1040,9 @@ function applyForm() {
         <label class="field"><span>연락처 *</span><input name="phone" required inputmode="tel" maxlength="20" placeholder="010-0000-0000" autocomplete="tel"></label>
       </div>
       <label class="field"><span>이메일 (선택)</span><input name="email" type="email" maxlength="100" autocomplete="email" placeholder="등록 후 홈페이지 로그인에 쓸 이메일"></label>
+      <div class="field"><span>선호하는 상담 방법 *</span>
+        <div class="pills">${APPLY_CONSULT.map(([v, l], i) => `<label><input type="radio" name="consult" value="${v}" ${i === 0 ? 'required' : ''}><span>${l}</span></label>`).join('')}</div>
+      </div>
 
       <div class="field"><span>희망 수업 *</span>
         <div class="type-pick three">
@@ -1058,9 +1061,6 @@ function applyForm() {
         <div class="level-pick">${APPLY_LEVELS.map(([v, l, d], i) => `<label><input type="radio" name="level" value="${v}" ${i === 4 ? 'checked' : ''}><span><b>${l}</b>${d}</span></label>`).join('')}</div>
       </div>
       <label class="field"><span>영어회화를 하고 싶은 이유</span><input name="goal" maxlength="300" placeholder="예: 여행회화, 영어면접, 외국인 친구 사귀기 등"></label>
-      <div class="field"><span>선호하는 상담 방법</span>
-        <div class="pills">${APPLY_CONSULT.map(([v, l]) => `<label><input type="radio" name="consult" value="${v}"><span>${l}</span></label>`).join('')}</div>
-      </div>
       <label class="field"><span>하고 싶은 말 (선택)</span><textarea name="message" maxlength="1000" placeholder="궁금한 점이나 상담 가능한 시간을 남겨주세요"></textarea></label>
       <input name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
 
