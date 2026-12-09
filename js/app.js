@@ -1,4 +1,4 @@
-import { db, MODE } from './db.js?v=20261210022321';
+import { db, MODE } from './db.js?v=20261210022735';
 
 const CFG = window.APP_CONFIG || {};
 const $ = (s, el = document) => el.querySelector(s);
@@ -1020,8 +1020,8 @@ const APPLY_LEVELS = [
   ['Upper', '상급', '업무·토론도 가능해요'],
   ['', '잘 모르겠어요', '상담 때 레벨 테스트해요'],
 ];
-const APPLY_TIMES = ['08~10시', '10~12시', '12~14시', '14~16시', '16~18시', '18~20시', '20~22시'];
-const APPLY_CONSULT = [['phone', '📞 전화 상담'], ['kakao', '💬 카톡 상담'], ['visit', '🏫 방문 상담']];
+const APPLY_TIMES = ['08~10시', '10~12시', '12~14시', '14~16시', '16~18시', '18~20시', '20~22시', '기타'];
+const APPLY_CONSULT = [['visit', '🏫 방문 상담'], ['phone', '📞 전화 상담'], ['kakao', '💬 카톡 상담']];
 const consultLabel = v => (APPLY_CONSULT.find(c => c[0] === v) || [, ''])[1].replace(/^\S+\s/, '');
 const appTypeBadge = a => `<span class="badge ${a.class_type === 'private' ? 'r' : a.class_type === 'group' ? '' : 'gray'}">${APP_TYPES[a.class_type] || ''}</span>`;
 const appStatusBadge = a => { const [l, b] = APP_STATUS[a.status] || APP_STATUS.new; return `<span class="badge ${b}">${l}</span>`; };
@@ -1035,7 +1035,7 @@ function applyForm() {
     body: `
       <div class="apply-intro"><img src="${STK('love')}" alt=""><p><b>Welcome to my Studio!</b><br>아래 신청서를 꼼꼼히 작성해주시면,<br><b>${esc(CFG.TEACHER_EN)} 선생님</b>이 연락드릴게요^^</p></div>
       <div class="grid2">
-        <label class="field"><span>이름 *</span><input name="name" required maxlength="40" autocomplete="name"></label>
+        <label class="field"><span>한글이름/영어이름 *</span><input name="name" required maxlength="40" autocomplete="name" placeholder="예: 홍길동 / Tom"></label>
         <label class="field"><span>연락처 *</span><input name="phone" required inputmode="tel" maxlength="20" placeholder="010-0000-0000" autocomplete="tel"></label>
       </div>
       <label class="field"><span>이메일 (선택)</span><input name="email" type="email" maxlength="100" autocomplete="email" placeholder="등록 후 홈페이지 로그인에 쓸 이메일"></label>
