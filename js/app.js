@@ -1,4 +1,4 @@
-import { db, MODE } from './db.js?v=20261210023154';
+import { db, MODE } from './db.js?v=20261210023432';
 
 const CFG = window.APP_CONFIG || {};
 const $ = (s, el = document) => el.querySelector(s);
@@ -1015,10 +1015,10 @@ function vMeRecords() {
 const APP_STATUS = { new: ['새 신청', 'bad'], contacted: ['상담 중', 'warn'], enrolled: ['등록 완료', 'ok'], declined: ['보류·종료', 'gray'] };
 const APP_TYPES = { group: '그룹수업', private: '1:1 개별수업', any: '상관없음' };
 const APPLY_LEVELS = [
-  ['Elementary', '기초', '단어 위주로 의사소통해요'],
+  ['Elementary', '초급', '단어로 의사소통해요'],
   ['Intermediate', '중급', '일상 대화는 가능해요'],
   ['Upper', '상급', '업무·토론도 가능해요'],
-  ['', '잘 모르겠어요', '상담 때 레벨 테스트해요'],
+  ['', '잘 모르겠어요', '레벨테스트 원해요'],
 ];
 const APPLY_TIMES = ['08~10시', '10~12시', '12~14시', '14~16시', '16~18시', '18~20시', '20~22시', '기타'];
 const APPLY_CONSULT = [['visit', '🏫 방문 상담'], ['phone', '📞 전화 상담'], ['kakao', '💬 카톡 상담']];
