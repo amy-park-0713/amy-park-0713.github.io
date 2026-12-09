@@ -1,4 +1,4 @@
-import { db, MODE } from './db.js?v=20261210025336';
+import { db, MODE } from './db.js?v=20261210025540';
 
 const CFG = window.APP_CONFIG || {};
 const $ = (s, el = document) => el.querySelector(s);
@@ -232,11 +232,6 @@ function renderSplash() {
 function renderLanding() {
   if (!VS.entered) return renderSplash();
   modal.open && modal.close();
-  const top = `
-    <div class="lc-top">
-      <div class="lc-photo"><img src="assets/photo.jpg" alt=""></div>
-      <div><div class="lc-name">${esc(CFG.TEACHER_EN)} Park</div><div class="lc-branch">당신의 마지막 영어선생님</div></div>
-    </div>`;
   let body;
   if (MODE === 'demo') {
     body = `
@@ -263,7 +258,7 @@ function renderLanding() {
         : '<button class="link" data-act="forgot">비밀번호를 잊으셨나요?</button>'}</p>
       ${contactRow()}`;
   }
-  app.innerHTML = `<div class="landing">${landingHero()}<section class="login-card">${top}<div class="lc-body">${body}</div></section>
+  app.innerHTML = `<div class="landing">${landingHero()}<section class="login-card"><div class="lc-body">${body}</div></section>
     <button class="link back-splash" data-act="toSplash">← 처음 화면으로</button></div>`;
   openApplyFromLink();
 
