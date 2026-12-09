@@ -435,7 +435,7 @@ dialog#modal::backdrop{background:rgba(30,38,46,.45);backdrop-filter:blur(2px)}
 .sp-desc{margin-top:10px;display:flex;align-items:center;justify-content:center;gap:10px;
   font-size:13px;font-weight:600;line-height:1.7;color:#f1dc94;letter-spacing:.08em;white-space:nowrap}
 .sp-desc::before,.sp-desc::after{content:"";flex:none;width:18px;height:1px;background:var(--mustard)}
-.sp-enter{margin-top:22px;width:100%;max-width:205px;padding:10px 10px;border:0;border-radius:10px;
+.sp-enter{margin-top:40px;width:100%;max-width:205px;padding:10px 10px;border:0;border-radius:10px;
   background:var(--mustard);color:#2a2410;
   font-family:"Cinzel",serif;font-size:18px;font-weight:700;letter-spacing:0;
   box-shadow:0 10px 20px -10px rgba(214,178,58,.9);transition:transform .12s,filter .12s}
