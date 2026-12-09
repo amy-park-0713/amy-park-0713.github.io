@@ -1,4 +1,4 @@
-import { db, MODE } from './db.js';
+import { db, MODE } from './db.js?v=20261210021244';
 
 const CFG = window.APP_CONFIG || {};
 const $ = (s, el = document) => el.querySelector(s);
