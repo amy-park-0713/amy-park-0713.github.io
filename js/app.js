@@ -1,4 +1,4 @@
-import { db, MODE } from './db.js?v=20261210025037';
+import { db, MODE } from './db.js?v=20261210025336';
 
 const CFG = window.APP_CONFIG || {};
 const $ = (s, el = document) => el.querySelector(s);
@@ -1061,7 +1061,7 @@ function applyForm() {
         </div>
       </div>
       <label class="field"><span>영어회화를 하고 싶은 이유</span><input name="goal" maxlength="300" placeholder="예: 여행회화, 영어면접, 외국인 친구 사귀기 등"></label>
-      <label class="field"><span>하고 싶은 말 (선택)</span><textarea name="message" maxlength="1000" placeholder="본인의 상황과 원하는 내용을 자세히 남겨주세요"></textarea></label>
+      <label class="field"><span>하고 싶은 말 (선택)</span><textarea name="message" maxlength="1000" placeholder="궁금한 점과 원하는 수업 내용 등 자유롭게 남겨주세요"></textarea></label>
       <input name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
 
       <details class="privacy"><summary>개인정보 수집·이용 안내</summary>

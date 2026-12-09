@@ -433,7 +433,7 @@ dialog#modal::backdrop{background:rgba(30,38,46,.45);backdrop-filter:blur(2px)}
 .sp-title{margin-top:4px;font-family:"Cinzel",serif;font-style:normal;font-weight:900;
   font-size:clamp(26px,7.7vw,76px);letter-spacing:-.01em;line-height:1.15;color:#fff;white-space:nowrap;text-shadow:0 4px 10px rgba(120,128,138,.6)}
 .sp-desc{margin-top:10px;display:flex;align-items:center;justify-content:center;gap:10px;
-  font-size:13px;font-weight:600;line-height:1.7;color:#f1dc94;letter-spacing:.08em;white-space:nowrap}
+  font-size:11.5px;font-weight:600;line-height:1.7;color:#f1dc94;letter-spacing:.08em;white-space:nowrap}
 .sp-desc::before,.sp-desc::after{content:"";flex:none;width:18px;height:1px;background:var(--mustard)}
 .sp-enter{margin-top:40px;width:100%;max-width:205px;padding:10px 10px;border:0;border-radius:10px;
   background:var(--mustard);color:#2a2410;
