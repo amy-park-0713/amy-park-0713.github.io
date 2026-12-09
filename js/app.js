@@ -1032,7 +1032,7 @@ function applyForm() {
     title: '수강 신청서',
     wide: true,
     body: `
-      <div class="apply-intro"><img src="${STK('love')}" alt=""><p>${esc(CFG.ACADEMY)} 성인 영어회화반 신청서예요.<br>남겨주시면 <b>${esc(CFG.TEACHER_EN)} 선생님</b>이 1~2일 안에 연락드려 상담과 레벨 테스트 일정을 잡아드려요.</p></div>
+      <div class="apply-intro"><img src="${STK('love')}" alt=""><p><b>Welcome to my Studio!</b><br>아래 신청서를 꼼꼼히 작성해주시면,<br><b>${esc(CFG.TEACHER_EN)} 선생님</b>이 연락드릴게요^^</p></div>
       <div class="grid2">
         <label class="field"><span>이름 *</span><input name="name" required maxlength="40" autocomplete="name"></label>
         <label class="field"><span>연락처 *</span><input name="phone" required inputmode="tel" maxlength="20" placeholder="010-0000-0000" autocomplete="tel"></label>
