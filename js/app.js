@@ -1,4 +1,4 @@
-import { db, MODE } from './db.js?v=20261210024724';
+import { db, MODE } from './db.js?v=20261210025037';
 
 const CFG = window.APP_CONFIG || {};
 const $ = (s, el = document) => el.querySelector(s);
@@ -1055,13 +1055,13 @@ function applyForm() {
       </div>
       <div class="field"><span>희망 수업 *</span>
         <div class="type-pick three">
-          <label><input type="radio" name="class_type" value="group" required><span><b>👥 그룹수업</b>함께 말하며 배워요</span></label>
+          <label><input type="radio" name="class_type" value="group" required><span><b>👥 그룹수업</b>함께 배워요</span></label>
           <label><input type="radio" name="class_type" value="private"><span><b>🙋 1:1 개별수업</b>나에게 딱 맞춘 수업</span></label>
           <label><input type="radio" name="class_type" value="any"><span><b>🤔 상담 후 결정</b>추천받고 싶어요</span></label>
         </div>
       </div>
       <label class="field"><span>영어회화를 하고 싶은 이유</span><input name="goal" maxlength="300" placeholder="예: 여행회화, 영어면접, 외국인 친구 사귀기 등"></label>
-      <label class="field"><span>하고 싶은 말 (선택)</span><textarea name="message" maxlength="1000" placeholder="궁금한 점이나 상담 가능한 시간을 남겨주세요"></textarea></label>
+      <label class="field"><span>하고 싶은 말 (선택)</span><textarea name="message" maxlength="1000" placeholder="본인의 상황과 원하는 내용을 자세히 남겨주세요"></textarea></label>
       <input name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
 
       <details class="privacy"><summary>개인정보 수집·이용 안내</summary>
