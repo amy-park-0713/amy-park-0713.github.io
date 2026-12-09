@@ -473,7 +473,9 @@ body:has(.landing){background:linear-gradient(160deg,var(--ink) 0%,var(--ink-2) 
 .landing .l-cta .muted{color:rgba(255,255,255,.7)}
 .landing .back-splash{color:rgba(255,255,255,.75)}
 .landing .l-feat{background:rgba(255,255,255,.94);border-color:transparent}
-.l-cta-btns{display:flex;gap:10px;flex-wrap:wrap}
+.l-cta-btns{display:flex;flex-direction:column;gap:10px;width:100%}
+.l-cta-btns .btn{width:175px;justify-content:center}
+.l-cta-row{display:flex;align-items:center;gap:12px}
 .l-cta .l-login{padding:13px 22px;font-size:16px;border-radius:14px}
 .landing .login-card{scroll-margin-top:16px}
 /* 두 번째 화면: 로그인 칸은 '🔑 로그인'을 누르면 팝업으로 */
@@ -484,3 +486,6 @@ body:has(.landing){background:linear-gradient(160deg,var(--ink) 0%,var(--ink-2) 
 .lc-close{position:absolute;top:8px;right:10px;background:none;border:0;font-size:18px;color:var(--muted);padding:6px;cursor:pointer;z-index:1}
 .landing.show-login .lc-body{padding-top:34px}
 @media (max-width:860px){.landing{align-content:start;gap:18px}}
+.remember{display:flex;gap:16px;flex-wrap:wrap;margin:2px 0 8px;font-size:13.5px;color:var(--text)}
+.remember label{display:flex;align-items:center;gap:6px;cursor:pointer}
+.remember input{width:17px;height:17px;accent-color:var(--ink)}

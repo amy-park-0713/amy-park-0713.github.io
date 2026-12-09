@@ -1,6 +1,14 @@
-import { db, MODE } from './db.js?v=20261210033608';
+import { db, MODE } from './db.js?v=20261210034601';
 
 const CFG = window.APP_CONFIG || {};
+
+// '로그인 상태 유지'를 끈 경우: 브라우저를 새로 열면 로그인 정보를 지워 다시 로그인하게 함
+const LS_EMAIL = 'amy_saved_email', LS_NOKEEP = 'amy_no_keep';
+try {
+  if (localStorage.getItem(LS_NOKEEP) === '1' && !sessionStorage.getItem('amy_alive'))
+    Object.keys(localStorage).filter(k => /^sb-.*-auth-token$/.test(k)).forEach(k => localStorage.removeItem(k));
+  sessionStorage.setItem('amy_alive', '1');
+} catch {}
 const $ = (s, el = document) => el.querySelector(s);
 const app = $('#app');
 const modal = $('#modal');
@@ -199,7 +207,7 @@ function landingHero() {
     <p class="l-slogan"><b>A</b>my <b>M</b>aximizes <b>Y</b>our potential</p>
     <h1 class="l-title">어른이의 영어회화,<br><em>매일매일 맞춤관리</em></h1>
     <p class="l-desc">당신의 마지막 영어 선생님,<br>Amy의 Learning Studio입니다.<br>수강과 관련된 모든 내용을 확인하세요.</p>
-    <div class="l-cta"><div class="l-cta-btns"><button class="btn btn-accent" data-act="apply">📞 상담 신청</button><button class="btn btn-accent l-login" data-act="goLogin">🔤 수업 시작</button></div><span class="muted small l-cta-note">NO 로그인! 1분 OK!</span></div>
+    <div class="l-cta"><div class="l-cta-btns"><div class="l-cta-row"><button class="btn btn-accent l-login" data-act="goLogin">👩🏻‍🏫 수업 시작</button><span class="muted small l-cta-note">수강생 전용 공간이에요</span></div><div class="l-cta-row"><button class="btn btn-accent" data-act="apply">🗣️ 상담 신청</button><span class="muted small l-cta-note">로그인 없이 1분이면 신청돼요</span></div></div></div>
     <div class="l-feats">
       <div class="l-feat">📅 내 수업 시간표<span>다음 수업이 언제인지 한눈에</span></div>
       <div class="l-feat">📝 수업일지 · 숙제<span>매 수업 내용과 숙제 확인</span></div>
@@ -249,8 +257,12 @@ function renderLanding() {
         <button data-act="authTab" data-tab="signup" class="${signup ? 'on' : ''}">처음이에요 (가입)</button>
       </div>
       <form id="authForm">
-        <label class="field"><span>이메일</span><input name="email" type="email" required autocomplete="email" placeholder="선생님께 알려드린 이메일"></label>
+        <label class="field"><span>이메일</span><input name="email" type="email" required autocomplete="${signup ? 'email' : 'username'}" placeholder="선생님께 알려드린 이메일" value="${signup ? '' : esc(localStorage.getItem(LS_EMAIL) || '')}"></label>
         <label class="field"><span>비밀번호</span><input name="password" type="password" required minlength="6" autocomplete="${signup ? 'new-password' : 'current-password'}" placeholder="6자 이상"></label>
+        ${signup ? '' : `<div class="remember">
+          <label><input type="checkbox" name="saveEmail" ${localStorage.getItem(LS_EMAIL) === '' ? '' : 'checked'}> 이메일 저장</label>
+          <label><input type="checkbox" name="keep" ${localStorage.getItem(LS_NOKEEP) === '1' ? '' : 'checked'}> 로그인 상태 유지</label>
+        </div>`}
         <button class="btn btn-primary btn-block" style="margin-top:6px">${signup ? '가입하기' : '로그인'}</button>
       </form>
       <p class="small muted" style="margin-top:12px">${signup
@@ -273,6 +285,11 @@ function renderLanding() {
         if (r.session) toast('가입 완료!');
         else { toast('확인 메일을 보냈어요. 메일의 링크를 누른 뒤 로그인하세요.'); VS.authTab = 'login'; renderLanding(); }
       } else {
+        const fd = new FormData(f);
+        try {
+          if (fd.get('saveEmail')) localStorage.setItem(LS_EMAIL, email); else localStorage.setItem(LS_EMAIL, '');
+          if (fd.get('keep')) localStorage.removeItem(LS_NOKEEP); else localStorage.setItem(LS_NOKEEP, '1');
+        } catch {}
         await db.signIn(email, password);
       }
     } catch (err) {
