@@ -1,4 +1,4 @@
-import { db, MODE } from './db.js?v=20261210034827';
+import { db, MODE } from './db.js?v=20261210035019';
 
 const CFG = window.APP_CONFIG || {};
 
@@ -265,7 +265,7 @@ function renderLanding() {
         </div>`}
         <button class="btn btn-primary btn-block" style="margin-top:6px">${signup ? '가입하기' : '로그인'}</button>
       </form>
-      <p class="small muted" style="margin-top:12px">${signup
+      <p class="small muted" style="margin-top:12px;text-align:center">${signup
         ? '선생님께 등록한 이메일로 가입하면 내 수업 정보가 자동으로 연결돼요.'
         : '<button class="link" data-act="forgot">비밀번호를 잊으셨나요?</button>'}</p>
       ${contactRow()}`;
