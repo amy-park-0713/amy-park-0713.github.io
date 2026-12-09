@@ -1,4 +1,4 @@
-import { db, MODE } from './db.js?v=20261210021244';
+import { db, MODE } from './db.js?v=20261210022321';
 
 const CFG = window.APP_CONFIG || {};
 const $ = (s, el = document) => el.querySelector(s);
@@ -1015,14 +1015,13 @@ function vMeRecords() {
 const APP_STATUS = { new: ['새 신청', 'bad'], contacted: ['상담 중', 'warn'], enrolled: ['등록 완료', 'ok'], declined: ['보류·종료', 'gray'] };
 const APP_TYPES = { group: '그룹수업', private: '1:1 개별수업', any: '상관없음' };
 const APPLY_LEVELS = [
-  ['Beginner', '왕초보', '알파벳·인사말 정도'],
   ['Elementary', '기초', '단어 위주로 의사소통해요'],
   ['Intermediate', '중급', '일상 대화는 가능해요'],
   ['Upper', '상급', '업무·토론도 가능해요'],
   ['', '잘 모르겠어요', '상담 때 레벨 테스트해요'],
 ];
-const APPLY_TIMES = ['08~10시', '10~12시', '12~14시', '20~22시'];
-const APPLY_CONSULT = [['phone', '📞 전화 상담'], ['kakao', '💬 카카오톡 상담'], ['visit', '🏫 방문 상담']];
+const APPLY_TIMES = ['08~10시', '10~12시', '12~14시', '14~16시', '16~18시', '18~20시', '20~22시'];
+const APPLY_CONSULT = [['phone', '📞 전화 상담'], ['kakao', '💬 카톡 상담'], ['visit', '🏫 방문 상담']];
 const consultLabel = v => (APPLY_CONSULT.find(c => c[0] === v) || [, ''])[1].replace(/^\S+\s/, '');
 const appTypeBadge = a => `<span class="badge ${a.class_type === 'private' ? 'r' : a.class_type === 'group' ? '' : 'gray'}">${APP_TYPES[a.class_type] || ''}</span>`;
 const appStatusBadge = a => { const [l, b] = APP_STATUS[a.status] || APP_STATUS.new; return `<span class="badge ${b}">${l}</span>`; };
@@ -1041,16 +1040,9 @@ function applyForm() {
       </div>
       <label class="field"><span>이메일 (선택)</span><input name="email" type="email" maxlength="100" autocomplete="email" placeholder="등록 후 홈페이지 로그인에 쓸 이메일"></label>
       <div class="field"><span>선호하는 상담 방법 *</span>
-        <div class="pills">${APPLY_CONSULT.map(([v, l], i) => `<label><input type="radio" name="consult" value="${v}" ${i === 0 ? 'required' : ''}><span>${l}</span></label>`).join('')}</div>
+        <div class="pills consult3">${APPLY_CONSULT.map(([v, l], i) => `<label><input type="radio" name="consult" value="${v}" ${i === 0 ? 'required' : ''}><span>${l}</span></label>`).join('')}</div>
       </div>
 
-      <div class="field"><span>희망 수업 *</span>
-        <div class="type-pick three">
-          <label><input type="radio" name="class_type" value="group" required><span><b>👥 그룹수업</b>함께 말하며 배워요</span></label>
-          <label><input type="radio" name="class_type" value="private"><span><b>🙋 1:1 개별수업</b>나에게 딱 맞춘 수업</span></label>
-          <label><input type="radio" name="class_type" value="any"><span><b>🤔 상담 후 결정</b>추천받고 싶어요</span></label>
-        </div>
-      </div>
       <div class="field"><span>가능한 요일</span>
         <div class="pills days7">${WEEK_ORDER.map(d => `<label><input type="checkbox" name="days" value="${DAYS[d]}"><span>${DAYS[d]}</span></label>`).join('')}</div>
       </div>
@@ -1058,7 +1050,14 @@ function applyForm() {
         <div class="pills times4">${APPLY_TIMES.map(t => `<label><input type="checkbox" name="times" value="${t}"><span>${t}</span></label>`).join('')}</div>
       </div>
       <div class="field"><span>지금 내 영어 실력</span>
-        <div class="level-pick">${APPLY_LEVELS.map(([v, l, d], i) => `<label><input type="radio" name="level" value="${v}" ${i === 4 ? 'checked' : ''}><span><b>${l}</b>${d}</span></label>`).join('')}</div>
+        <div class="level-pick">${APPLY_LEVELS.map(([v, l, d], i) => `<label><input type="radio" name="level" value="${v}" ${v === '' ? 'checked' : ''}><span><b>${l}</b>${d}</span></label>`).join('')}</div>
+      </div>
+      <div class="field"><span>희망 수업 *</span>
+        <div class="type-pick three">
+          <label><input type="radio" name="class_type" value="group" required><span><b>👥 그룹수업</b>함께 말하며 배워요</span></label>
+          <label><input type="radio" name="class_type" value="private"><span><b>🙋 1:1 개별수업</b>나에게 딱 맞춘 수업</span></label>
+          <label><input type="radio" name="class_type" value="any"><span><b>🤔 상담 후 결정</b>추천받고 싶어요</span></label>
+        </div>
       </div>
       <label class="field"><span>영어회화를 하고 싶은 이유</span><input name="goal" maxlength="300" placeholder="예: 여행회화, 영어면접, 외국인 친구 사귀기 등"></label>
       <label class="field"><span>하고 싶은 말 (선택)</span><textarea name="message" maxlength="1000" placeholder="궁금한 점이나 상담 가능한 시간을 남겨주세요"></textarea></label>

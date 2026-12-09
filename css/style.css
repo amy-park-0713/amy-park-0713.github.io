@@ -222,7 +222,11 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px}
 .pills.days7 span{padding:7px 0;text-align:center}
 .pills.times4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;max-width:420px}
 .pills.times4 span{padding:7px 0;text-align:center;white-space:nowrap}
-.level-pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+@media (min-width:700px){.pills.times4{grid-template-columns:repeat(7,minmax(0,1fr));max-width:none}}
+.pills.consult3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;max-width:420px}
+.pills.consult3 span{padding:7px 2px;text-align:center;white-space:nowrap}
+.level-pick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media (max-width:600px){.level-pick{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .level-pick label{position:relative;cursor:pointer}
 .level-pick input{position:absolute;opacity:0;width:1px;height:1px}
 .level-pick span{display:block;border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;font-size:12px;color:var(--muted);height:100%}
@@ -243,7 +247,9 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px}
 .apply-done p{color:var(--muted);font-size:14px}
 .new-apps{border:2px solid var(--mustard)}
 .row.dim{opacity:.55}
-@media (max-width:860px){.type-pick.three{grid-template-columns:1fr}}
+/* 희망 수업: 휴대폰에서도 세 칸 한 줄 */
+.type-pick.three span{padding:10px 6px;text-align:center;font-size:11.5px;line-height:1.35}
+.type-pick.three b{font-size:14px;white-space:nowrap}
 
 /* 출석 */
 .date-nav{display:flex;align-items:center;gap:6px}
